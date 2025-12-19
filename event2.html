@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event</title>
+    <style>
+        /* Ensure the display element is visible and styled appropriately */
+        #display {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            z-index: 1000; /* Ensure it appears above other elements */
+        }
+        .ripple {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: rgba(0, 0, 255, 0.5);
+            border-radius: 50%;
+            pointer-events: none; /* Prevents the ripple from capturing mouse events */
+        }
+    </style>
+</head>
+<body>
+   
+    <script>
+       // Wait until the DOM is fully loaded
+document.addEventListener('DOMContentLoaded', () => {
+    // Get reference to the button and message paragraph
+    const button = document.getElementById('myButton');
+    const message = document.getElementById('message');
+    
+    // Add event listener to the button
+    button.addEventListener('click', () => {
+        // Change the text of the message paragraph
+        message.textContent = 'Button was clicked!';
+    });
+});
+    </script>
+</body>
+</html>
